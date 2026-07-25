@@ -1,0 +1,88 @@
+DistributionConfig:  # [REQUIRED] The distribution's configuration information.
+  CallerReference: 'b0a04d2a-44d0-4f21-8073-43c15ec37b3a'  # [REQUIRED] A unique value (for example, a date-time stamp) that ensures that the request can't be replayed.
+  Aliases: # A complex type that contains information about CNAMEs (alternate domain names), if any, for this distribution.
+    Quantity: 1  # [REQUIRED] The number of CNAME aliases, if any, that you want to associate with this distribution.
+    Items: # A complex type that contains the CNAME aliases, if any, that you want to associate with this distribution.
+    - 'yoursubdomain.yourdomain.com'
+  DefaultRootObject: 'index.html' # When a viewer requests the root URL for your distribution, the default root object is the object that you want CloudFront to request from your origin.
+  Origins: # [REQUIRED] A complex type that contains information about origins for this distribution.
+    Quantity: 1  # [REQUIRED] The number of origins for this distribution.
+    Items: # [REQUIRED] A list of origins.
+    - Id: 'yoursubdomain.yourdomain.com-S3Origin'  # [REQUIRED] A unique identifier for the origin.
+      DomainName: 'yoursubdomain.yourdomain.com' # [REQUIRED] The domain name for the origin.
+      OriginPath: '' # An optional path that CloudFront appends to the origin domain name when CloudFront requests content from the origin.
+      CustomHeaders: # A list of HTTP header names and values that CloudFront adds to the requests that it sends to the origin.
+        Quantity: 0  # [REQUIRED] The number of custom headers, if any, for this distribution.
+
+      S3OriginConfig:
+        OriginAccessIdentity: ''
+      OriginAccessControlId: 'E2HN406OQKSRYJ' # The unique identifier of an origin access control for this origin.
+  OriginGroups: # A complex type that contains information about origin groups for this distribution.
+    Quantity: 0  # [REQUIRED] The number of origin groups.
+    
+  DefaultCacheBehavior: # [REQUIRED] A complex type that describes the default cache behavior if you don't specify a CacheBehavior element or if files don't match any of the values of PathPattern in CacheBehavior elements.
+    TargetOriginId: 'portalsekolah-teacher-prod.s3.ap-southeast-3.amazonaws.com-S3Origin'  # [REQUIRED] The value of ID for the origin that you want CloudFront to route requests to when they use the default cache behavior.
+    TrustedSigners: #  We recommend using TrustedKeyGroups instead of TrustedSigners.
+      Enabled: false  # [REQUIRED] This field is true if any of the Amazon Web Services accounts in the list are configured as trusted signers.
+      Quantity: 0 # [REQUIRED] The number of Amazon Web Services accounts in the list.
+
+
+    ViewerProtocolPolicy: redirect-to-https # [REQUIRED] The protocol that viewers can use to access the files in the origin specified by TargetOriginId when a request matches the path pattern in PathPattern. Valid values are: allow-all, https-only, redirect-to-https.
+    AllowedMethods: # A complex type that controls which HTTP methods CloudFront processes and forwards to your Amazon S3 bucket or your custom origin.
+      Quantity: 2  # [REQUIRED] The number of HTTP methods that you want CloudFront to forward to your origin.
+      Items: # [REQUIRED] A complex type that contains the HTTP methods that you want CloudFront to process and forward to your origin.
+      - HEAD
+      - GET
+      CachedMethods: # A complex type that controls whether CloudFront caches the response to requests using the specified HTTP methods.
+        Quantity: 2  # [REQUIRED] The number of HTTP methods for which you want CloudFront to cache responses.
+        Items: # [REQUIRED] A complex type that contains the HTTP methods that you want CloudFront to cache responses to.
+        - HEAD
+        - GET
+    SmoothStreaming: false # Indicates whether you want to distribute media files in the Microsoft Smooth Streaming format using the origin that is associated with this cache behavior.
+    Compress: true # Whether you want CloudFront to automatically compress certain files for this cache behavior.
+    LambdaFunctionAssociations: # A complex type that contains zero or more Lambda@Edge function associations for a cache behavior.
+      Quantity: 0  # [REQUIRED] The number of Lambda@Edge function associations for this cache behavior.
+
+    FieldLevelEncryptionId: '' # The value of ID for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for the default cache behavior.
+    CachePolicyId: '658327ea-f89d-4fab-a63d-7e88639e58f6' # The unique identifier of the cache policy that is attached to the default cache behavior.
+    OriginRequestPolicyId: '88a5eaf4-2fd4-4709-b370-b4c650ea3fcf' # The unique identifier of the origin request policy that is attached to the default cache behavior.
+    ResponseHeadersPolicyId: '' # The identifier for a response headers policy.
+    GrpcConfig: # The gRPC configuration for your cache behavior.
+      Enabled: false  # [REQUIRED] Enables your CloudFront distribution to receive gRPC requests and to proxy them directly to your origins.
+
+  CacheBehaviors: # A complex type that contains zero or more CacheBehavior elements.
+    Quantity: 0  # [REQUIRED] The number of cache behaviors for this distribution.
+
+  CustomErrorResponses: # A complex type that controls the following.
+    Quantity: 1  # [REQUIRED] The number of HTTP status codes for which you want to specify a custom error page and/or a caching duration.
+    Items: # A complex type that contains a CustomErrorResponse element for each HTTP status code for which you want to specify a custom error page and/or a caching duration.
+    - ErrorCode: 403  # [REQUIRED] The HTTP status code for which you want to specify a custom error page and/or a caching duration.
+      ResponsePagePath: '/index.html' # The path to the custom error page that you want CloudFront to return to a viewer when your origin returns the HTTP status code specified by ErrorCode, for example, /4xx-errors/403-forbidden.
+      ResponseCode: '200' # The HTTP status code that you want CloudFront to return to the viewer along with the custom error page.
+      ErrorCachingMinTTL: 10 # The minimum amount of time, in seconds, that you want CloudFront to cache the HTTP status code specified in ErrorCode.
+  Comment: 'yoursubdomain.yourdomain.com' # [REQUIRED] A comment to describe the distribution.
+  Logging: # A complex type that controls whether access logs are written for the distribution.
+    Enabled: false  # Specifies whether you want CloudFront to save access logs to an Amazon S3 bucket.
+    IncludeCookies: false # Specifies whether you want CloudFront to include cookies in access logs, specify true for IncludeCookies.
+    Bucket: '' # The Amazon S3 bucket to store the access logs in, for example, amzn-s3-demo-bucket.
+    Prefix: '' # An optional string that you want CloudFront to prefix to the access log filenames for this distribution, for example, myprefix/.
+  PriceClass: PriceClass_All # The price class that corresponds with the maximum price that you want to pay for CloudFront service. Valid values are: PriceClass_100, PriceClass_200, PriceClass_All, None.
+  Enabled: true # [REQUIRED] From this field, you can enable or disable the selected distribution.
+  ViewerCertificate: # A complex type that determines the distribution's SSL/TLS configuration for communicating with viewers.
+    CloudFrontDefaultCertificate: false  # If the distribution uses the CloudFront domain name such as d111111abcdef8.
+    ACMCertificateArn: 'arn:aws:acm:us-east-1:841162693293:certificate/0b2c963a-c31a-42f4-8540-d5880ec0972f' # If the distribution uses Aliases (alternate domain names or CNAMEs) and the SSL/TLS certificate is stored in Certificate Manager (ACM), provide the Amazon Resource Name (ARN) of the ACM certificate.
+    SSLSupportMethod: sni-only # If the distribution uses Aliases (alternate domain names or CNAMEs), specify which viewers the distribution accepts HTTPS connections from. Valid values are: sni-only, vip, static-ip.
+    MinimumProtocolVersion: TLSv1.2_2021 # If the distribution uses Aliases (alternate domain names or CNAMEs), specify the security policy that you want CloudFront to use for HTTPS connections with viewers. Valid values are: SSLv3, TLSv1, TLSv1_2016, TLSv1.1_2016, TLSv1.2_2018, TLSv1.2_2019, TLSv1.2_2021.
+    Certificate: 'arn:aws:acm:us-east-1:841162693293:certificate/0b2c963a-c31a-42f4-8540-d5880ec0972f' # This field is deprecated.
+    CertificateSource: acm # This field is deprecated. Valid values are: cloudfront, iam, acm.
+  Restrictions: # A complex type that identifies ways in which you want to restrict distribution of your content.
+    GeoRestriction:  # [REQUIRED] A complex type that controls the countries in which your content is distributed.
+      RestrictionType: none  # [REQUIRED] The method that you want to use to restrict distribution of your content by country. Valid values are: blacklist, whitelist, none.
+      Quantity: 0 # [REQUIRED] When geo restriction is enabled, this is the number of countries in your whitelist or blacklist.
+      
+  WebACLId: '' # A unique identifier that specifies the WAF web ACL, if any, to associate with this distribution.
+  HttpVersion: http2 # (Optional) Specify the HTTP version(s) that you want viewers to use to communicate with CloudFront. Valid values are: http1.1, http2, http3, http2and3.
+  IsIPV6Enabled: true # If you want CloudFront to respond to IPv6 DNS requests with an IPv6 address for your distribution, specify true.
+  
+Id: 'E2GGQ3LM8PIP9I' # [REQUIRED] The distribution's id.
+IfMatch: 'E189BSL93I0VGO' # The value of the ETag header that you received when retrieving the distribution's configuration.

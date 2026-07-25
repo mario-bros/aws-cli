@@ -1,0 +1,7 @@
+[
+    {
+        "Type": "forward",
+        "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:targetgroup/fe-ECS-portalsekolah-SPMB-TG/96812babafc0cbb3",
+        "Order": 2
+    }
+]

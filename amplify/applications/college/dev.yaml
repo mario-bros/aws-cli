@@ -1,0 +1,13 @@
+name: 'frontend-college'  # [REQUIRED] The name of the Amplify app.
+description: 'FE College React' # The description of the Amplify app.
+repository: 'https://github.com/repository' # The Git repository for the Amplify app.
+platform: WEB # The platform for the Amplify app. Valid values are: WEB, WEB_DYNAMIC, WEB_COMPUTE.
+accessToken: 'ghp_accessToken'
+
+enableBranchAutoBuild: false # Enables the auto building of branches for an Amplify app.
+enableBranchAutoDeletion: true # Automatically disconnects a branch in the Amplify console when you delete a branch from your Git repository.
+
+enableAutoBranchCreation: false # Enables automated branch creation for an Amplify app.
+
+jobConfig: # Describes the configuration details that apply to the jobs for an Amplify app.
+  buildComputeType: STANDARD_8GB  # [REQUIRED] Specifies the size of the build instance. Valid values are: STANDARD_8GB, LARGE_16GB, XLARGE_72GB.

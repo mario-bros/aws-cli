@@ -1,0 +1,50 @@
+appId: 'dt2zz6ybssf4z'  # [REQUIRED]  The unique ID for an Amplify app.
+branchName: 'release' # [REQUIRED] The name of the branch.
+description: 'envi Production' #  The description for the branch.
+framework: 'REACT' #  The framework for the branch.
+stage: PRODUCTION #  Describes the current stage for the branch. Valid values are: PRODUCTION, BETA, DEVELOPMENT, EXPERIMENTAL, PULL_REQUEST.
+enableNotification: true #  Enables notifications for the branch.
+enableAutoBuild: false #  Enables auto building for the branch.
+enableSkewProtection: true # Specifies whether the skew protection feature is enabled for the branch.
+environmentVariables: #  The environment variables for the branch.
+  ROBOTS_TXT_CONTENT: 'User-agent: *\Allow: /'
+
+  REACT_APP_NODE_ENV: 'production'
+  REACT_APP_PUBLIC_HOME_URL: '${PUBLIC_HOME_URL}'
+  REACT_APP_PUBLIC_ENDPOINT_URL: '${PUBLIC_ENDPOINT_URL}'
+  REACT_APP_PUBLIC_SOCKET_URL: '${PUBLIC_SOCKET_URL}'
+
+  REACT_APP_VAPID_KEY: '${VAPID_KEY}'
+  REACT_APP_FIREBASE_API_KEY: '${FIREBASE_API_KEY}'
+  REACT_APP_FIREBASE_MESSAGING_SENDER_ID: '${FIREBASE_MESSAGING_SENDER_ID}'
+  REACT_APP_FIREBASE_APP_ID: '${FIREBASE_APP_ID}'
+  REACT_APP_FIREBASE_MEASUREMENT_ID: '${FIREBASE_MEASUREMENT_ID}'
+  REACT_APP_FIREBASE_DATABASE_URL: '${FIREBASE_DATABASE_URL}'
+  REACT_APP_FIREBASE_AUTH_DOMAIN: '${FIREBASE_AUTH_DOMAIN}'
+  REACT_APP_FIREBASE_PROJECT_ID: '${FIREBASE_PROJECT_ID}'
+  REACT_APP_FIREBASE_STORAGE_BUCKET: '${FIREBASE_STORAGE_BUCKET}'
+
+  REACT_APP_MEDIA_URL: '${MEDIA_URL}'
+  REACT_APP_PRELOAD_MEDIA_URL: '${PRELOAD_MEDIA_URL}'
+
+  REACT_APP_SENTRY_DSN: '${SENTRY_DSN}'
+
+  REACT_APP_MANAGEMENT_HOME_URL: '${MANAGEMENT_HOME_URL}'
+  REACT_APP_PPDB_HOME_URL: '${PPDB_HOME_URL}'
+  REACT_APP_COUNSELING_HOME_URL: '${COUNSELING_HOME_URL}'
+  REACT_APP_ASSESSMENT_HOME_URL: '${ASSESSMENT_HOME_URL}'
+  REACT_APP_RECAPTCHA_SITE_KEY: '${RECAPTCHA_SITE_KEY}'
+
+  REACT_APP_HOME_URL_STUDENT: '${HOME_URL_STUDENT}'
+  REACT_APP_HOME_URL_PARENT: '${HOME_URL_PARENT}'
+  REACT_APP_HOME_URL_TEACHER: '${HOME_URL_TEACHER}'
+  REACT_APP_HOME_URL_SCHOOL: '${HOME_URL_SCHOOL}'
+  REACT_APP_HOME_URL_INFO: '${HOME_URL_INFO}'
+  REACT_APP_HOME_URL_MANAGE: '${HOME_URL_MANAGE}'
+  REACT_APP_HOME_URL_WORKBOOK: '${HOME_URL_WORKBOOK}'
+  REACT_APP_HOME_URL_OFFICIAL: '${HOME_URL_OFFICIAL}'
+  REACT_APP_HOME_URL_LIBRARY: '${HOME_URL_LIBRARY}'
+  REACT_APP_HOME_URL_COLLEGE: '${HOME_URL_COLLEGE}'
+
+enablePerformanceMode: true # Enables performance mode for the branch.
+enablePullRequestPreview: false #  Enables pull request previews for this branch.

@@ -1,0 +1,7 @@
+[
+    {
+        "Type": "forward",
+        "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:targetgroup/fe-assessment-stg-TG/ccb4e4e5104be90b",
+        "Order": 3
+    }
+  ]

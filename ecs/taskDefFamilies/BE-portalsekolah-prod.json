@@ -1,0 +1,21 @@
+{
+  "family": "BE-portalsekolah-prod",
+  "networkMode": "bridge",
+  "requiresCompatibilities": ["EC2"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "prod-be-portalsekolah",
+      "image": "YOUR_ACCOUNT_ID.dkr.ecr.ap-southeast-3.amazonaws.com/backend-portalsekolah-prod",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+appId: 'dohremsco5tgb'  # [REQUIRED] The unique ID for an Amplify app.
+name: 'frontend-college' # The name for an Amplify app.
+
+platform: WEB # The platform for the Amplify app. Valid values are: WEB, WEB_DYNAMIC, WEB_COMPUTE.

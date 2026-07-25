@@ -1,0 +1,39 @@
+family: 'fe-portalsekolah-management-staging-TaskDef'  # [REQUIRED] You must specify a family for a task definition.
+executionRoleArn: 'arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/ECSTaskExecutionRole' # The Amazon Resource Name (ARN) of the task execution role that grants the Amazon ECS container agent permission to make Amazon Web Services API calls on your behalf.
+networkMode: bridge # The Docker networking mode to use for the containers in the task. Valid values are: bridge, host, awsvpc, none.
+containerDefinitions: # [REQUIRED] A list of container definitions in JSON format that describe the different containers that make up your task.
+- name: 'staging-fe-portalsekolah-management'  # The name of a container.
+  image: 'YOUR_AWS_ACCOUNT_ID.dkr.ecr.ap-southeast-3.amazonaws.com/fe-portalsekolah-management-staging' # The image used to start a container.
+
+  cpu: 0 # The number of cpu units reserved for the container.
+  portMappings: # The list of port mappings for the container.
+  - containerPort: 3000  # The port number on the container that's bound to the user-specified or automatically assigned host port.
+    hostPort: 0 # The port number on the container instance to reserve for your container.
+    protocol: tcp # The protocol used for the port mapping. Valid values are: tcp, udp.
+    name: 'nextjs-port-3000' # The name that's used for the port mapping.
+    appProtocol: http # The application protocol that's used for the port mapping. Valid values are: http, http2, grpc.
+  essential: true # If the essential parameter of a container is marked as true, and that container fails or stops for any reason, all other containers that are part of the task are stopped.
+
+  logConfiguration: # The log configuration specification for the container.
+    logDriver: awslogs  # [REQUIRED] The log driver to use for the container. Valid values are: json-file, syslog, journald, gelf, fluentd, awslogs, splunk, awsfirelens.
+    options: # The configuration options to send to the log driver.
+      awslogs-group: '/ecs/fe-portalsekolah-management-staging-TaskDef'
+      mode: 'non-blocking'
+      awslogs-create-group: 'true'
+      awslogs-region: 'ap-southeast-3'
+      awslogs-stream-prefix: 'ecs'
+
+requiresCompatibilities: # The task launch type that Amazon ECS validates the task definition against.
+- EC2
+cpu: '1024' # The number of CPU units used by the task.
+memory: '2048' # The amount of memory (in MiB) used by the task.
+tags: # The metadata that you apply to the task definition to help you categorize and organize them.
+- key: 'Project'  # One part of a key-value pair that make up a tag.
+  value: 'portalsekolah' # The optional part of a key-value pair that make up a tag.
+- key: 'Environment'  # One part of a key-value pair that make up a tag.
+  value: 'Staging' # The optional part of a key-value pair that make up a tag.
+
+runtimePlatform: # The operating system that your tasks definitions run on.
+  cpuArchitecture: X86_64  # The CPU architecture. Valid values are: X86_64, ARM64.
+  operatingSystemFamily: LINUX # The operating system. Valid values are: WINDOWS_SERVER_2019_FULL, WINDOWS_SERVER_2019_CORE, WINDOWS_SERVER_2016_FULL, WINDOWS_SERVER_2004_CORE, WINDOWS_SERVER_2022_CORE, WINDOWS_SERVER_2022_FULL, WINDOWS_SERVER_20H2_CORE, LINUX.
+enableFaultInjection: false # Enables fault injection when you register your task definition and allows for fault injection requests to be accepted from the task's containers.

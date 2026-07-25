@@ -1,0 +1,19 @@
+AutoScalingGroupName: 'frontend-assessment-stg-ASG'  # [REQUIRED] The name of the Auto Scaling group.
+
+LaunchTemplate: # Information used to specify the launch template and version to use to launch instances.
+  LaunchTemplateId: 'lt-0b5099f39536c49ea'  # The ID of the launch template.
+  Version: '2' # The version number, $Latest, or $Default.
+
+MinSize: 1 # [REQUIRED] The minimum size of the group.
+MaxSize: 1 # [REQUIRED] The maximum size of the group.
+DesiredCapacity: 1 # The desired capacity is the initial capacity of the Auto Scaling group at the time of its creation and the capacity it attempts to maintain.
+
+TargetGroupARNs: # The Amazon Resource Names (ARN) of the Elastic Load Balancing target groups to associate with the Auto Scaling group.
+- 'arn:aws:elasticloadbalancing:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:targetgroup/fe-portalsekolah-ASSESSMENT-TG/409793ac60ddda27'
+HealthCheckType: 'EC2' # A comma-separated value string of one or more health check types.
+HealthCheckGracePeriod: 30 # The amount of time, in seconds, that Amazon EC2 Auto Scaling waits before checking the health status of an EC2 instance that has come into service and marking it unhealthy due to a failed health check.
+
+VPCZoneIdentifier: 'subnet-0788071fd69e8c506,subnet-0cd24e06d85cac319,subnet-0b8ad5880aa6735de' # A comma-separated list of subnet IDs for a virtual private cloud (VPC) where instances in the Auto Scaling group can be created.
+
+NewInstancesProtectedFromScaleIn: true # Indicates whether newly launched instances are protected from termination by Amazon EC2 Auto Scaling when scaling in.
+CapacityRebalance: true # Indicates whether Capacity Rebalancing is enabled.

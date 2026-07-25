@@ -1,0 +1,11 @@
+cluster: 'portalsekolah-staging'  # The short name or full Amazon Resource Name (ARN) of the cluster that your service runs on.
+service: 'fe-assessment-portalsekolah-staging-SVC' # [REQUIRED] The name of the service to update.
+desiredCount: 1 # The number of instantiations of the task to place and keep running in your service.
+taskDefinition: 'fe-portalsekolah-assessment-staging-TaskDef:3' # The family and revision (family.
+capacityProviderStrategy: # The capacity provider strategy to update the service to use.
+- capacityProvider: 'Capacity-Frontend-PortalSekolah-Assessment-Staging'  # [REQUIRED] The short name of the capacity provider.
+  weight: 1 # The weight value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider.
+  base: 0 # The base value designates how many tasks, at a minimum, to run on the specified capacity provider.
+
+forceNewDeployment: true # Determines whether to force a new deployment of the service.
+healthCheckGracePeriodSeconds: 90 # The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after a task has first started.

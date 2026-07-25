@@ -1,0 +1,5 @@
+{
+    "NEXT_PUBLIC_BASE_API_URL": "https://yoursubdomain.yourdomain.com/api",
+    "NEXT_PUBLIC_MAIN_DOMAIN": "yoursubdomain.yourdomain.com",
+    "NEXT_PUBLIC_LOGIN_URL": "https://yoursubdomain.yourdomain.com/login"
+}

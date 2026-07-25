@@ -1,0 +1,16 @@
+cluster: 'portalsekolah-staging'  # [REQUIRED] The short name or full Amazon Resource Name (ARN) of the cluster to modify the capacity provider settings for.
+capacityProviders: # [REQUIRED] The name of one or more capacity providers to associate with the cluster.
+- 'Capacity-Frontend-PortalSekolah-Assessment-Staging'
+- 'Capacity-Frontend-PortalSekolah-Management-Staging'
+- 'Infra-ECS-PortalSekolah-PSMB-Stg'
+- 'Capacity-Frontend-PortalSekolah-Counseling-Staging'
+defaultCapacityProviderStrategy: # [REQUIRED] The capacity provider strategy to use by default for the cluster.
+- capacityProvider: 'Capacity-Frontend-PortalSekolah-Assessment-Staging'  # [REQUIRED] The short name of the capacity provider.
+  weight: 1 # The weight value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider.
+  base: 1 # The base value designates how many tasks, at a minimum, to run on the specified capacity provider.
+- capacityProvider: 'Infra-ECS-PortalSekolah-PSMB-Stg'
+  weight: 1
+- capacityProvider: 'Capacity-Frontend-PortalSekolah-Management-Staging'
+  weight: 1 
+- capacityProvider: 'Capacity-Frontend-PortalSekolah-Counseling-Staging' 
+  weight: 1 

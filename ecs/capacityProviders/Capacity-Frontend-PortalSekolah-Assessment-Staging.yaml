@@ -1,0 +1,10 @@
+name: 'Capacity-Frontend-PortalSekolah-Assessment-Staging'  # [REQUIRED] The name of the capacity provider.
+autoScalingGroupProvider: # [REQUIRED] The details of the Auto Scaling group for the capacity provider.
+  autoScalingGroupArn: 'arn:aws:autoscaling:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:autoScalingGroup:b9052042-7faf-4ba1-ae61-0de5084d1bb0:autoScalingGroupName/frontend-assessment-stg-ASG'  # [REQUIRED] The Amazon Resource Name (ARN) that identifies the Auto Scaling group, or the Auto Scaling group name.
+  managedScaling: # The managed scaling settings for the Auto Scaling group capacity provider.
+    status: ENABLED  # Determines whether to use managed scaling for the capacity provider. Valid values are: ENABLED, DISABLED.
+    targetCapacity: 100 # The target capacity utilization as a percentage for the capacity provider.
+
+tags: # The metadata that you apply to the capacity provider to categorize and organize them more conveniently.
+- key: 'FE'  # One part of a key-value pair that make up a tag.
+  value: 'Assessment' # The optional part of a key-value pair that make up a tag.

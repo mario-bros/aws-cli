@@ -1,0 +1,18 @@
+{
+  "Comment": "Add subdomain record for college-dev.portalsiswa.id",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "college-dev.portalsiswa.id",
+        "Type": "A",
+        "TTL": 300,
+        "ResourceRecords": [
+          {
+            "Value": "103.167.136.106"
+          }
+        ]
+      }
+    }
+  ]
+}

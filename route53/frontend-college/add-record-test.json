@@ -1,0 +1,18 @@
+{
+  "Comment": "Add subdomain record for college-testing.promisedland.id",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "college-testing.promisedland.id",
+        "Type": "A",
+        "TTL": 300,
+        "ResourceRecords": [
+          {
+            "Value": "103.185.44.24"
+          }
+        ]
+      }
+    }
+  ]
+}

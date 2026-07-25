@@ -1,0 +1,59 @@
+name: ''  # [REQUIRED] The unique name to give to your cluster.
+version: '' # The desired Kubernetes version for your cluster.
+roleArn: '' # [REQUIRED] The Amazon Resource Name (ARN) of the IAM role that provides permissions for the Kubernetes control plane to make calls to Amazon Web Services API operations on your behalf.
+resourcesVpcConfig: # [REQUIRED] The VPC configuration that's used by the cluster control plane.
+  subnetIds:  # Specify subnets for your Amazon EKS nodes.
+  - ''
+  securityGroupIds: # Specify one or more security groups for the cross-account elastic network interfaces that Amazon EKS creates to use that allow communication between your nodes and the Kubernetes control plane.
+  - ''
+  endpointPublicAccess: true # Set this value to false to disable public access to your cluster's Kubernetes API server endpoint.
+  endpointPrivateAccess: true # Set this value to true to enable private access for your cluster's Kubernetes API server endpoint.
+  publicAccessCidrs: # The CIDR blocks that are allowed access to your cluster's public Kubernetes API server endpoint.
+  - ''
+kubernetesNetworkConfig: # The Kubernetes network configuration for the cluster.
+  serviceIpv4Cidr: ''  # Don't specify a value if you select ipv6 for ipFamily.
+  ipFamily: ipv4 # Specify which IP family is used to assign Kubernetes pod and service IP addresses. Valid values are: ipv4, ipv6.
+  elasticLoadBalancing: # Request to enable or disable the load balancing capability on your EKS Auto Mode cluster.
+    enabled: true  # Indicates if the load balancing capability is enabled on your EKS Auto Mode cluster.
+logging: # Enable or disable exporting the Kubernetes control plane logs for your cluster to CloudWatch Logs .
+  clusterLogging:  # The cluster control plane logging configuration for your cluster.
+  - types:  # The available cluster control plane log types.
+    - api
+    enabled: true # If a log type is enabled, that log type exports its control plane logs to CloudWatch Logs .
+clientRequestToken: '' # A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+tags: # Metadata that assists with categorization and organization.
+  KeyName: ''
+encryptionConfig: # The encryption configuration for the cluster.
+- resources:  # Specifies the resources to be encrypted.
+  - ''
+  provider: # Key Management Service (KMS) key.
+    keyArn: ''  # Amazon Resource Name (ARN) or alias of the KMS key.
+outpostConfig: # An object representing the configuration of your local Amazon EKS cluster on an Amazon Web Services Outpost.
+  outpostArns:  # [REQUIRED] The ARN of the Outpost that you want to use for your local Amazon EKS cluster on Outposts.
+  - ''
+  controlPlaneInstanceType: '' # [REQUIRED] The Amazon EC2 instance type that you want to use for your local Amazon EKS cluster on Outposts.
+  controlPlanePlacement: # An object representing the placement configuration for all the control plane instances of your local Amazon EKS cluster on an Amazon Web Services Outpost.
+    groupName: ''  # The name of the placement group for the Kubernetes control plane instances.
+accessConfig: # The access configuration for the cluster.
+  bootstrapClusterCreatorAdminPermissions: true  # Specifies whether or not the cluster creator IAM principal was set as a cluster admin access entry during cluster creation time.
+  authenticationMode: API # The desired authentication mode for the cluster. Valid values are: API, API_AND_CONFIG_MAP, CONFIG_MAP.
+bootstrapSelfManagedAddons: true # If you set this value to False when creating a cluster, the default networking add-ons will not be installed.
+upgradePolicy: # New clusters, by default, have extended support enabled.
+  supportType: STANDARD  # If the cluster is set to EXTENDED, it will enter extended support at the end of standard support. Valid values are: STANDARD, EXTENDED.
+zonalShiftConfig: # Enable or disable ARC zonal shift for the cluster.
+  enabled: true  # If zonal shift is enabled, Amazon Web Services configures zonal autoshift for the cluster.
+remoteNetworkConfig: # The configuration in the cluster for EKS Hybrid Nodes.
+  remoteNodeNetworks:  # The list of network CIDRs that can contain hybrid nodes.
+  - cidrs:  # A network CIDR that can contain hybrid nodes.
+    - ''
+  remotePodNetworks: # The list of network CIDRs that can contain pods that run Kubernetes webhooks on hybrid nodes.
+  - cidrs:  # A network CIDR that can contain pods that run Kubernetes webhooks on hybrid nodes.
+    - ''
+computeConfig: # Enable or disable the compute capability of EKS Auto Mode when creating your EKS Auto Mode cluster.
+  enabled: true  # Request to enable or disable the compute capability on your EKS Auto Mode cluster.
+  nodePools: # Configuration for node pools that defines the compute resources for your EKS Auto Mode cluster.
+  - ''
+  nodeRoleArn: '' # The ARN of the IAM Role EKS will assign to EC2 Managed Instances in your EKS Auto Mode cluster.
+storageConfig: # Enable or disable the block storage capability of EKS Auto Mode when creating your EKS Auto Mode cluster.
+  blockStorage:  # Request to configure EBS Block Storage settings for your EKS Auto Mode cluster.
+    enabled: true  # Indicates if the block storage capability is enabled on your EKS Auto Mode cluster.

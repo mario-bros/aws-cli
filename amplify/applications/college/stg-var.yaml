@@ -1,0 +1,45 @@
+appId: 'dohremsco5tgb'  # [REQUIRED]  The unique ID for an Amplify app.
+branchName: 'staging' # [REQUIRED] The name of the branch.
+description: 'envi staging version' #  The description for the branch.
+framework: 'React' #  The framework for the branch.
+stage: DEVELOPMENT #  Describes the current stage for the branch. Valid values are: PRODUCTION, BETA, DEVELOPMENT, EXPERIMENTAL, PULL_REQUEST.
+enableNotification: true #  Enables notifications for the branch.
+enableAutoBuild: true #  Enables auto building for the branch.
+enableSkewProtection: true # Specifies whether the skew protection feature is enabled for the branch.
+environmentVariables: #  The environment variables for the branch.
+  REACT_APP_NODE_ENV: 'staging'
+  ROBOTS_TXT_CONTENT: 'User-agent: *\nDisallow: /'
+  REACT_APP_PUBLIC_HOME_URL: 'REACT_APP_PUBLIC_HOME_URL'
+  REACT_APP_PUBLIC_ENDPOINT_URL: 'https://backend-v2.REACT_APP_PUBLIC_ENDPOINT_URL'
+  REACT_APP_PUBLIC_SOCKET_URL: 'wss://backend-v2.REACT_APP_PUBLIC_SOCKET_URL'
+  REACT_APP_VAPID_KEY: 'REACT_APP_VAPID_KEY-REACT_APP_VAPID_KEY'
+  REACT_APP_FIREBASE_API_KEY: 'REACT_APP_FIREBASE_API_KEY'
+  REACT_APP_FIREBASE_MESSAGING_SENDER_ID: 'REACT_APP_FIREBASE_MESSAGING_SENDER_ID'
+  REACT_APP_FIREBASE_APP_ID: '1:REACT_APP_FIREBASE_APP_ID:web:REACT_APP_FIREBASE_APP_ID'
+  REACT_APP_FIREBASE_MEASUREMENT_ID: 'G-REACT_APP_FIREBASE_MEASUREMENT_ID'
+  REACT_APP_FIREBASE_DATABASE_URL: 'https://REACT_APP_FIREBASE_DATABASE_URL.firebaseio.com'
+  REACT_APP_FIREBASE_AUTH_DOMAIN: 'REACT_APP_FIREBASE_AUTH_DOMAIN.firebaseapp.com'
+  REACT_APP_FIREBASE_PROJECT_ID: 'REACT_APP_FIREBASE_PROJECT_ID'
+  REACT_APP_FIREBASE_STORAGE_BUCKET: 'REACT_APP_FIREBASE_STORAGE_BUCKET.appspot.com'
+  REACT_APP_MEDIA_URL: 'https://REACT_APP_MEDIA_URL/media'
+  REACT_APP_PRELOAD_MEDIA_URL: 'https://REACT_APP_PRELOAD_MEDIA_URL.s3.ap-southeast-3.amazonaws.com'
+  REACT_APP_SENTRY_DSN: 'https://REACT_APP_SENTRY_DSN@sentry.portalsiswa.id/20'
+  REACT_APP_PPDB_HOME_URL: 'https://REACT_APP_PPDB_HOME_URL.id'
+  REACT_APP_MANAGEMENT_HOME_URL: 'https://REACT_APP_MANAGEMENT_HOME_URL.id'
+  REACT_APP_ASSESSMENT_HOME_URL: 'https://REACT_APP_ASSESSMENT_HOME_URL.id'
+  REACT_APP_COUNSELING_HOME_URL: 'https://REACT_APP_COUNSELING_HOME_URL.id'
+  REACT_APP_RECAPTCHA_SITE_KEY: 'REACT_APP_RECAPTCHA_SITE_KEY'
+  REACT_APP_DIRKAMPUS_ENDPOINT_URL: 'https://REACT_APP_DIRKAMPUS_ENDPOINT_URL.id'
+  REACT_APP_HOME_URL_STUDENT: 'https://REACT_APP_HOME_URL_STUDENT.id'
+  REACT_APP_HOME_URL_TEACHER: 'https://REACT_APP_HOME_URL_TEACHER.id'
+  REACT_APP_HOME_URL_SCHOOL: 'https://REACT_APP_HOME_URL_SCHOOL.id'
+  REACT_APP_HOME_URL_INFO: 'https://REACT_APP_HOME_URL_INFO.id'
+  REACT_APP_HOME_URL_MANAGE: 'https://REACT_APP_HOME_URL_MANAGE.id'
+  REACT_APP_HOME_URL_WORKBOOK: 'https://REACT_APP_HOME_URL_WORKBOOK.id'
+  REACT_APP_HOME_URL_OFFICIAL: 'https://REACT_APP_HOME_URL_OFFICIAL.id'
+  REACT_APP_HOME_URL_PARENT: 'https://REACT_APP_HOME_URL_PARENT.id'
+  REACT_APP_HOME_URL_LIBRARY: 'https://REACT_APP_HOME_URL_LIBRARY.id'
+  REACT_APP_HOME_URL_COLLEGE: 'https://REACT_APP_HOME_URL_COLLEGE.id'
+
+enablePerformanceMode: true # Enables performance mode for the branch.
+enablePullRequestPreview: true #  Enables pull request previews for this branch.

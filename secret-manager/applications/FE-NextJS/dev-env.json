@@ -1,0 +1,6 @@
+{
+    "NEXT_PUBLIC_NODE_ENV": "secret",
+    "NEXT_PUBLIC_BASE_API_URL": "secret",
+    "NEXT_PUBLIC_BASE_API_COUNSELING_URL": "secret",
+    "NEXT_PUBLIC_MAIN_DOMAIN": "secret"
+}

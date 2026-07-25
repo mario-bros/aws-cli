@@ -1,0 +1,17 @@
+ListenerArn: 'arn:aws:elasticloadbalancing:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:listener/app/portalsekolah-stg-ALB/26741c2c068f9cc5/c891335e8d508fbd'  # [REQUIRED] The Amazon Resource Name (ARN) of the listener.
+Conditions: # [REQUIRED] The conditions.
+- Field: 'host-header'  # The field in the HTTP request.
+
+  HostHeaderConfig: # Information for a host header condition.
+    Values:  # The host names.
+    - 'yoursubdomain.yourdomain.com'
+
+Priority: 2 # [REQUIRED] The rule priority.
+Actions: # [REQUIRED] The actions.
+- Type: forward  # [REQUIRED] The type of action. Valid values are: forward, authenticate-oidc, authenticate-cognito, redirect, fixed-response.
+  TargetGroupArn: 'arn:aws:elasticloadbalancing:ap-southeast-3:YOUR_AWS_ACCOUNT_ID:targetgroup/fe-portalsekolah-MANAGEMENT-TG/30e6e3e10ef1bd47' # The Amazon Resource Name (ARN) of the target group.
+
+  Order: 2 # The order for the action.
+Tags: # The tags to assign to the rule.
+- Key: 'Name'  # [REQUIRED] The key of the tag.
+  Value: 'FE Management' # The value of the tag.

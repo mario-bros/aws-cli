@@ -1,0 +1,18 @@
+AttributeDefinitions:  # [REQUIRED] An array of attributes that describe the key schema for the table and indexes.
+- AttributeName: 'LockID'  # [REQUIRED] A name for the attribute.
+  AttributeType: S # [REQUIRED] The data type for the attribute, where. Valid values are: S, N, B.
+TableName: 'portalsekolah-terraform-locks' # [REQUIRED] The name of the table to create.
+KeySchema: # [REQUIRED] Specifies the attributes that make up the primary key for a table or an index.
+- AttributeName: 'LockID'  # [REQUIRED] The name of a key attribute.
+  KeyType: HASH # [REQUIRED] The role that this key attribute will assume. Valid values are: HASH, RANGE.
+
+BillingMode: PROVISIONED # Controls how you are charged for read and write throughput and how you manage capacity. Valid values are: PROVISIONED, PAY_PER_REQUEST.
+ProvisionedThroughput: # Represents the provisioned throughput settings for a specified table or index.
+  ReadCapacityUnits: 5  # [REQUIRED] The maximum number of strongly consistent reads consumed per second before DynamoDB returns a ThrottlingException.
+  WriteCapacityUnits: 5 # [REQUIRED] The maximum number of writes consumed per second before DynamoDB returns a ThrottlingException.
+
+Tags: # A list of key-value pairs to label the table.
+- Key: 'Demo'  # [REQUIRED] The key of the tag.
+  Value: 'terraform' # [REQUIRED] The value of the tag.
+TableClass: STANDARD # The table class of the new table. Valid values are: STANDARD, STANDARD_INFREQUENT_ACCESS.
+DeletionProtectionEnabled: false # Indicates whether deletion protection is to be enabled (true) or disabled (false) on the table.
